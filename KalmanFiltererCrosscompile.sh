@@ -9,9 +9,8 @@ then
   exit
 fi
  
-for myprofile in KalmanFiltererDesktop.pro
-do
-  mytarget=`echo $myprofile | sed "s/\.pro//"`
+myprofile=KalmanFiltererDesktop.pro
+  mytarget="${myprofile%.pro}"
    
   $MY_QMAKE $myprofile
    
@@ -22,12 +21,12 @@ do
    
   make
    
-  if [ -e ./release/$mytarget".exe" ]
+  if [ -e ./release/"$mytarget"".exe" ]
   then
-    echo $mytarget": SUCCESS"
-    cp ./release/$mytarget".exe" ~/bin/
+    echo "$mytarget"": SUCCESS"
+    cp ./release/"$mytarget"".exe" ~/bin/
   else
-    echo $mytarget": FAIL"
+    echo "$mytarget"": FAIL"
   fi
    
-done #next .pro file
+

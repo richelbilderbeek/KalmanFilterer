@@ -23,20 +23,21 @@ done
 
 # Download the other GitHub repositories the project files refer to,
 # that have not been downloaded yet
-for folder in $(grep -hoE '\.\./[A-Za-z0-9_]+' -- *.pro *.pri 2>/dev/null | sort -u | sed 's#\.\./##')
+while read -r folder
 do
+  [ -z "${folder}" ] && continue
   if [ ! -d "../${folder}" ]; then
     echo "Downloading ${folder}"
     git clone --depth 1 "https://github.com/richelbilderbeek/${folder}" "../${folder}" || true
   fi
-done
+done < <(grep -hoE '\.\./[A-Za-z0-9_]+' -- *.pro *.pri 2>/dev/null | sort -u | sed 's#\.\./##')
 
 # Unzip the libraries that are stored as zip files in RibiLibraries
 if [ -d ../RibiLibraries ]; then
   (cd ../RibiLibraries && sh fparser.sh > /dev/null 2>&1) || true
   (cd ../RibiLibraries && sh bigint.sh > /dev/null 2>&1) || true
   # The bundled Qwt misses an include needed by recent Qt5 versions
-  for qwt_file in $(grep -lE "QPainterPath" ../RibiLibraries/qwt-6*/src/*.cpp 2>/dev/null)
+  grep -lE "QPainterPath" ../RibiLibraries/qwt-6*/src/*.cpp 2>/dev/null | while read -r qwt_file
   do
     grep -q "#include <QPainterPath>" "${qwt_file}" || sed -i '1i #include <QPainterPath>' "${qwt_file}"
   done
@@ -129,7 +130,7 @@ fi
 
 echo "Collecting code coverage"
 # gcov is run from the folder the code was compiled in, so it can find the source files
-for gcda_file in $(find . -name "*.gcda" -not -path "./coverage/*")
+find . -name "*.gcda" -not -path "./coverage/*" | while read -r gcda_file
 do
   object_folder=$(dirname "${gcda_file}")
   compile_folder=$(dirname "${object_folder}")

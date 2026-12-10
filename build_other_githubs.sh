@@ -1,4 +1,4 @@
 #!/bin/bash
-cd ../RibiLibraries
+cd ../RibiLibraries || exit
 ./Apfloat.sh
 ./fparser.sh
