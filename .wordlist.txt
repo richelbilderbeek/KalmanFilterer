@@ -6,3 +6,8 @@ Qwt
 Richèl
 STL
 ogv
+CI
+GoatCounter
+Zensical
+ID
+GPL

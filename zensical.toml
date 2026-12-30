@@ -11,7 +11,8 @@ extra_javascript = [
 
 nav = [
   { "Start" = "README.md"},
-  { "Screenshots" = "screenshots.md"}
+  { "Screenshots" = "screenshots.md"},
+  { "Requirements" = "requirements.md"},
 ]
 
 [project.theme]
