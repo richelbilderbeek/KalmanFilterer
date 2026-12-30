@@ -32,8 +32,9 @@ BOOST_AUTO_TEST_CASE(ribi_kalman_GapsFilledWhiteNoiseSystem)
         Matrix::CreateMatrix(1,1, { 1.0 } ), //control
         Matrix::CreateVector(     { 0.0 } ), //initial_state,
         Matrix::CreateVector(     {   f } ), //measurement frequencies
-        Matrix::CreateVector(     { 0.0000001 } ), //real_measurement_noise
-        Matrix::CreateVector(     { 0.0000001 } ), //real_process_noise
+        //The noise must be much smaller than the tolerance of Matrix::IsAboutEqual, 0.000001
+        Matrix::CreateVector(     { 0.000000001 } ), //real_measurement_noise
+        Matrix::CreateVector(     { 0.000000001 } ), //real_process_noise
         Matrix::CreateMatrix(1,1, { 1.0 } )  //state_transition
     );
     BOOST_CHECK(my_system);
@@ -49,7 +50,6 @@ BOOST_AUTO_TEST_CASE(ribi_kalman_GapsFilledWhiteNoiseSystem)
       const double expected = static_cast<double>(i);
       const double measured = measurements(0);
       const double real = my_system->PeekAtRealState()(0);
-      #ifdef FIX_ISSUE_2
       BOOST_CHECK(Matrix::IsAboutEqual(real,expected));
       if (i % f == 0)
       {
@@ -59,7 +59,6 @@ BOOST_AUTO_TEST_CASE(ribi_kalman_GapsFilledWhiteNoiseSystem)
       {
         BOOST_CHECK(!Matrix::IsAboutEqual(measured,expected));
       }
-      #endif // FIX_ISSUE_2
       my_system->GoToNextState(input);
     }
   }
