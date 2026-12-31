@@ -11,6 +11,7 @@ extra_javascript = [
 
 nav = [
   { "Start" = "README.md"},
+  { "Manual" = "manual.md"},
   { "Screenshots" = "screenshots.md"},
   { "Requirements" = "requirements.md"},
 ]

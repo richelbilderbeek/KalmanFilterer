@@ -11,3 +11,9 @@ GoatCounter
 Zensical
 ID
 GPL
+Cannonball
+timestep
+Timesteps
+Plaintext
+checkboxes
+timesteps
